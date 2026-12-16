@@ -1,3 +1,6 @@
+# rempsyc 0.2.0.8
+* Preserve the direction and order of pairwise comparisons in `nice_contrasts()` and `nice_lm_contrasts()` with newer versions of modelbased.
+
 # rempsyc 0.2.0.7
 * `nice_table()`: Add direct support for raw coefficient tables such as `as.data.frame(summary(model)$coefficients)` by automatically promoting coefficient row names to a `Term` column when appropriate, and automatically formatting additional common model-summary column names such as `Estimate`, `Std. Error`, `t value`, `z value`, `F value`, and `Pr(>|t|)`.
 

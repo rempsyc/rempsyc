@@ -100,11 +100,16 @@ nice_lm_contrasts <- function(model,
 
   data[[group]] <- as.factor(data[[group]])
 
-  contrval.list <- suppressWarnings(
-    lapply(models.list, modelbased::get_emcontrasts,
-      contrast = group, adjust = p_adjust
-    )
+  get_emcontrasts <- modelbased::get_emcontrasts
+  contrast_args <- list(
+    X = models.list, FUN = get_emcontrasts,
+    contrast = group, adjust = p_adjust
   )
+  # Older modelbased releases already default to pairwise through `method`.
+  if ("comparison" %in% names(formals(get_emcontrasts))) {
+    contrast_args$comparison <- "pairwise"
+  }
+  contrval.list <- suppressWarnings(do.call(lapply, contrast_args))
 
   contrast <- contrval.list[[1]]@misc$con.coef
 
