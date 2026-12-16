@@ -50,7 +50,7 @@ library(rempsyc)
 > ***Note:*** If you haven't installed this package yet, you will need to install it via the following command: `install.packages("rempsyc")`. Furthermore, you may be asked to install the following packages if you haven't installed them already (you may decide to install them all now to avoid interrupting your workflow if you wish to follow this tutorial from beginning to end):
 
 ```{r}
-pkgs <- c("flextable", "broom", "report", "effectsize")
+pkgs <- c("flextable", "broom", "report", "effectsize", "tidyr")
 install_if_not_installed(pkgs)
 ```
 
@@ -129,6 +129,40 @@ Simply change the path to where you would like to save it. If you copy-paste you
 That's it! Simple eh?
 
 ---
+
+### Categorical sample characteristics
+
+Use one column per characteristic and one row per observation to prepare a demographics table. This example uses characteristics of the cars in `mtcars`. Count each category within its characteristic, then divide by that characteristic's total count to calculate percentages.
+
+```{r categorical-characteristics, eval=can_evaluate && requireNamespace("tidyr", quietly = TRUE)}
+characteristics <- data.frame(
+  Cylinders = as.character(mtcars$cyl),
+  Engine = ifelse(mtcars$vs == 0, "V-shaped", "Straight"),
+  Transmission = ifelse(mtcars$am == 0, "Automatic", "Manual")
+)
+long <- tidyr::pivot_longer(
+  characteristics,
+  cols = dplyr::everything(),
+  names_to = "Characteristic",
+  values_to = "Category"
+)
+counts <- dplyr::count(long, Characteristic, Category, name = "n")
+counts <- dplyr::mutate(
+  counts,
+  Percent = 100 * n / sum(n),
+  .by = Characteristic
+)
+
+counts$Characteristic[duplicated(counts$Characteristic)] <- ""
+nice_table(
+  counts,
+  title = c("Table 1", "Sample characteristics"),
+  note = sprintf(
+    "N = %d cars. Percentages are calculated within each characteristic.",
+    nrow(characteristics)
+  )
+)
+```
 
 ### Statistical formatting
 
