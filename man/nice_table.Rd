@@ -99,6 +99,12 @@ automatic formatting features.
 The resulting \code{flextable} objects can be opened in
 Word with \code{print(table, preview ="docx")}, or saved to
 Word with the \code{flextable::save_as_docx()} function.
+
+To display p-values in scientific notation, format them with
+\code{\link[insight:format_p]{insight::format_p()}} and pass the character column to \code{nice_table()}
+with a name such as \code{p_scientific}. Keep a separate numeric \code{p} column
+if you also want to highlight rows. Automatic APA formatting and
+significance stars apply to the numeric \code{p} column.
 }
 \examples{
 \dontshow{if (requireNamespace("flextable", quietly = TRUE) && requireNamespace("methods", quietly = TRUE)) withAutoprint(\{ # examplesIf}
@@ -133,6 +139,19 @@ names(stats.table) <- c(
   "CI_lower", "CI_upper"
 )
 nice_table(stats.table, highlight = TRUE)
+
+# Display p-values in scientific notation
+if (requireNamespace("insight", quietly = TRUE)) {
+  p_scientific <- insight::format_p(
+    c(1e-6, 0.01),
+    digits = "scientific2",
+    name = NULL
+  )
+  nice_table(
+    data.frame(Term = c("A", "B"), p_scientific = p_scientific),
+    highlight = FALSE
+  )
+}
 
 # Test different column names
 test <- head(mtcars)

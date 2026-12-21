@@ -8,6 +8,12 @@
 #' Word with `print(table, preview ="docx")`, or saved to
 #' Word with the `flextable::save_as_docx()` function.
 #'
+#' To display p-values in scientific notation, format them with
+#' [insight::format_p()] and pass the character column to `nice_table()`
+#' with a name such as `p_scientific`. Keep a separate numeric `p` column
+#' if you also want to highlight rows. Automatic APA formatting and
+#' significance stars apply to the numeric `p` column.
+#'
 #' @param data The data frame, to be converted to a flextable.
 #' The data frame cannot have duplicate column names.
 #' @param italics Which columns headers should be italic? Useful
@@ -88,6 +94,19 @@
 #'   "CI_lower", "CI_upper"
 #' )
 #' nice_table(stats.table, highlight = TRUE)
+#'
+#' # Display p-values in scientific notation
+#' if (requireNamespace("insight", quietly = TRUE)) {
+#'   p_scientific <- insight::format_p(
+#'     c(1e-6, 0.01),
+#'     digits = "scientific2",
+#'     name = NULL
+#'   )
+#'   nice_table(
+#'     data.frame(Term = c("A", "B"), p_scientific = p_scientific),
+#'     highlight = FALSE
+#'   )
+#' }
 #'
 #' # Test different column names
 #' test <- head(mtcars)
